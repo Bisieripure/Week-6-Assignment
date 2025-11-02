@@ -24,9 +24,38 @@
 
 ## 📚 **Assignment Questions**
 
-### **Question 1 🧑‍💼**  
-**Write an SQL query** to get the **firstName**, **lastName**, **email**, and **officeCode** of all employees.  
-Use an **INNER JOIN** to combine the **employees** table with the **offices** table using the **officeCode** column.
+# 🧮 SQL JOIN Practice Assignment
+
+## 📚 Overview
+This assignment demonstrates how to use different types of SQL JOIN operations — **INNER JOIN**, **LEFT JOIN**, and **RIGHT JOIN** — to retrieve and combine data from multiple related tables.
+
+It is designed for hands-on practice using **MySQL Workbench** or any other SQL database environment.
+
+---
+
+## 🎯 Learning Objectives
+- ✅ Understand and implement `INNER JOIN`, `LEFT JOIN`, and `RIGHT JOIN` in SQL.  
+- 👨‍💻 Retrieve data from multiple related tables using SQL queries.  
+- 🔗 Explore relationships between tables (e.g., employees, offices, products, orders).  
+- 💻 Practice real-world SQL scenarios involving table joins.  
+
+---
+
+## 🧩 Questions & Queries
+
+### **Question 1 – INNER JOIN**
+Retrieve `firstName`, `lastName`, `email`, and `officeCode` of all employees using an INNER JOIN between `employees` and `offices`.
+
+```sql
+SELECT 
+    e.firstName,
+    e.lastName,
+    e.email,
+    o.officeCode
+FROM employees AS e
+INNER JOIN offices AS o
+    ON e.officeCode = o.officeCode;
+
 
 ---
 
@@ -35,11 +64,31 @@ Use an **INNER JOIN** to combine the **employees** table with the **offices** ta
 Use a **LEFT JOIN** to combine the **products** table with the **productlines** table using the **productLine** column.
 
 ---
+SELECT 
+    p.productName,
+    p.productVendor,
+    pl.productLine
+FROM products AS p
+LEFT JOIN productlines AS pl
+    ON p.productLine = pl.productLine;
+
 
 ### **Question 3 📦**  
 **Write an SQL query** to retrieve the **orderDate**, **shippedDate**, **status**, and **customerNumber** for the first 10 orders.  
 Use a **RIGHT JOIN** to combine the **customers** table with the **orders** table using the **customerNumber** column.
 
----
+SELECT 
+    o.orderDate,
+    o.shippedDate,
+    o.status,
+    o.customerNumber
+FROM customers AS c
+RIGHT JOIN orders AS o
+    ON c.customerNumber = o.customerNumber
+LIMIT 10;
 
-Good luck 🚀
+GSQL-Joins-Assignment/
+│
+├── answers.sql      # Contains all SQL JOIN queries
+└── README.md         # Project overview and instructions
+
